@@ -12,6 +12,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
 | 2A202603051 | Vi Thanh Đức | P1 | Kế hoạch kiểm định, mã lỗi, tiêu chí kết luận. Giữ task `lo1` và `lo2`. |
+| 2A202603091 | Nguyễn Minh Hiếu | P4 | Rút và chia mẫu QC, đối chiếu 60 box trên CVAT, tổng hợp quyết định cho 6 lô. |
 
 ## Chia vòng
 
@@ -44,7 +45,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | P1 |
 | Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
 | Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
-| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
+| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md`, `diagnosis.json` | P4 |
 | Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | |
 
 Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
