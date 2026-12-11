@@ -15,7 +15,6 @@ Tôi phụ trách script: `src/batch_checks.py` (quy tắc đo cả lô), `scrip
 | Một cảnh báo của script mà tôi cho là nhầm | `batch_rule_base` mẫu so trung vị đáy từng class với `REF_BASE`. | Nó cờ L-Z cho lo1, lo3, lo4 và lo6 vì Cyclist và Pedestrian ít box. Chỉ lo6 là L-Z thật. | Đã thay bằng so với mặt đất đo tại chỗ (`ctx.ground_z`), ngưỡng 0,30 m. |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | Chưa có trường hợp đúng như mô tả. | Gần nhất là `s01f59:p39` (Cyclist lo1): ban đầu bị ghi nhầm là sai yaw `nang`. Xoay thử không khớp hơn, nên đã đính chính thành E7. | Không có. |
 
-Chưa đối chiếu với đáp án của Coach ở T7 tại thời điểm viết.
 
 **Một điều tôi đổi sau khi mở box:** phép sửa lo1. Số đo script ban đầu cho 0,213 m (tâm điểm LiDAR trừ tâm box), nên tôi sửa `--dx -0.15 --dy 0.15`. Khi mở box trong CVAT, độ lệch trông lớn hơn nhiều (khoảng 0,57 m). Dò dịch tối ưu cho (−0,50; +0,35) m, tức số đo cũ thiếu vì LiDAR chỉ thấy một mặt xe. Tôi đổi sang `--dx -0.45 --dy 0.37`, độ lệch còn lại (0,00; −0,05) m.
 
