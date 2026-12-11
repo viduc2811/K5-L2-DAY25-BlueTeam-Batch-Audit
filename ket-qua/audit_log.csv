@@ -5,6 +5,9 @@ lo1,s01f59,p39,Cyclist,2,P2,Y,E7,chinh,cả lô,Y,CVAT #76; chỉ lệch vị tr
 lo2,s01f44,p23,Cyclist,2,P2,Y,OK,,,,CVAT #47; yaw đúng; cụm điểm sát mép box (nhẹ)
 lo3,s01f33,p24,Car,1,P2,Y,E6,chinh,lẻ,N,CVAT #24; cam08 cam09 thấy dải hoa vỉa hè hàng xe đạp không có ô tô; dải điểm thẳng là hàng rào; mức chinh là đề xuất chờ P1
 lo3,s05f24,p15,Car,1,P2,Y,E6,chinh,lẻ,N,CVAT #164; cam07 cam08 thấy ngã tư cọc chắn đỏ xe đạp xe máy không có ô tô ở ~16.5 m; mức chinh là đề xuất chờ P1
+lo6,s01f43,p19,Car,2,P2,Y,E2,chinh,cả lô,Y,CVAT #19; đáy box cao hơn mặt đất 0.53 m; bánh và cản bị cắt khỏi box; mức chinh là đề xuất chờ P1
+lo6,s01f56,p7,Car,2,P2,Y,E2,chinh,cả lô,Y,CVAT #43; đáy box cao hơn mặt đất 0.61 m; như trên
+lo6,s02f34,p29,Car,2,P2,Y,E2,chinh,cả lô,Y,CVAT #105; đáy box cao hơn mặt đất 0.71 m; như trên
 lo6,s05f41,p7,Car,3,P2,Y,OK,,,,CVAT #172; sau sửa --dz -0.43 đáy box trên mặt đất 0.11 m (gốc 0.54 m)
 lo6,s04f47,p8,Car,3,P2,Y,OK,,,,CVAT #153; sau sửa 0.16 m (gốc 0.59 m)
 lo6,s05f41,p1,Car,3,P2,Y,OK,,,,CVAT #166; sau sửa đáy thấp hơn mặt đất 0.13 m chấp nhận được
