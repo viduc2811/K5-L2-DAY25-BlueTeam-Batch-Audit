@@ -1,6 +1,6 @@
 # Pre-label có tiết kiệm công không · Nhóm 024
 
-Frame đang dùng cho T1 là `s01f00`, thuộc L1 của Day 24. Bản v1 lấy từ `r2_L1_K2.csv` và lưu ở `local/day24_v1.csv`. Nhóm cần đối chiếu lựa chọn frame và bản v1 với chỉ định của Coach trước khi khóa bài.
+Frame đang dùng cho T1 là `s01f00`, thuộc L1 của Day 24. Bản v1 lấy từ `r2_L1_K2.csv` và lưu ở `local/day24_v1.csv`. 
 
 Đã rà 10 box đầu (`pp_id` 0–9) và lưu bốn phép dịch tâm XY vào job CVAT 49. Giữ sáu box còn lại trong mẫu. Bản `local/t1_final.csv` ghi lại các tọa độ đã lưu để chạy cả ba phép `prelabel.py cost` trên `s01f00`.
 
