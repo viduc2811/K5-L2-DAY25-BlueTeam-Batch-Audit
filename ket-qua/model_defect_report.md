@@ -1,10 +1,10 @@
 # Báo cáo lỗi model · BlueTeam · P3
 
-Nguồn bàn giao P2: commit `a97386a` trên main. QC seed người dùng chỉ định: chuỗi `024`. P2 ghi mã T024 trong script_note; tên nhóm/mã chính thức cần khớp TEAM khi P1 hoàn thiện.
+Nhóm `024`, lớp K5-L2. Hồ sơ cập nhật đến commit `d1a040b` trên main; nguồn sửa P2 ban đầu a97386a. P3: Dương Quang Chung, MSSV 2A202603217. QC seed là chuỗi `024`, khớp TEAM và quyết định P4.
 
 ## 1. Tóm tắt và trạng thái cuối phần P3
 
-Đã gộp 14 lượt P2 với 7 lượt P3 trước pull và thêm 4 lượt P3 kiểm bản cuối, tổng 25/40, còn 15 lượt theo audit_log hiện tại. P3 đã kiểm lo3 ở vòng 2; kiểm chéo lo1/lo2 ở vòng 3; đọc báo cáo lo4 ở vòng 1. Không tự mở toàn bộ 6 lô.
+Đã gộp 17 lượt P2 (gồm 3 lượt lo4 vừa bổ sung) và 11 lượt P3, tổng 28/40 lượt đã ghi, còn 12 theo audit_log hiện tại. Không có lượt soi mới trong lần hoàn thiện hồ sơ này. P3 đã kiểm lo3 ở vòng 2; kiểm chéo lo1/lo2 ở vòng 3; đọc báo cáo lo4 ở vòng 1. Không tự mở toàn bộ 6 lô.
 
 P2 cảnh báo bản gốc lo1 L-XY, lo4 L-SIZE, lo6 L-Z, sửa tương ứng dịch XY, scale Car, dịch Z. P3 chạy lại code mới trên đúng tệp cuối: cả 6 lô không còn cờ hàng loạt, khớp batch_report_sau_sua.json. Điều này không chứng minh mọi box đều đúng. Mẫu xem P3 còn một số cờ kích thước ngoài khoảng tham chiếu; P2 đã ghi hai nghi vấn box ma ở lo3, dẫn nguồn riêng trong TK-1.
 
@@ -47,7 +47,7 @@ Mỗi ô là k/n: k box ngoài Bảng 4.3 trên n box nhãn đủ điều kiện
 | Phạm vi | Bằng chứng hiện có | Nhận định |
 |---|---|---|
 | lo1 L-XY bản gốc | P2 mở 3 box thấy lệch khoảng 0.57 m; sửa dx=-0.45, dy=+0.37; chỉ số XY trung vị P3 tính lại 0.213→0.042 m | Phép sửa có cơ sở; nghi quy trình chuyển vị trí/hệ tọa độ hoặc model. Chưa truy vết pipeline nên chưa khẳng định nguyên nhân gốc |
-| lo4 L-SIZE bản gốc | P2 báo Car median ratios=0.801/0.826/0.822; scale 1.2 giữ đáy; bản sau Car median≈4.25×1.78×1.53 m | Số liệu và phép sửa do P2 bàn giao; P3 chưa xem CVAT lo4. Cần người giữ lo4 bổ sung xác minh trước/sau |
+| lo4 L-SIZE bản gốc | P2 báo Car median ratios=0.801/0.826/0.822; scale 1.2 giữ đáy; bản sau Car median≈4.25×1.78×1.53 m | P2 bổ sung 3 ca s04f27:p2, s03f52:p31, s02f06:p27 với tỷ lệ điểm trong box trước/sau 46→100%, 65→100%, 59→75%. P3 chưa xem CVAT lo4; chưa có 2 lượt T4 xác minh sau sửa khác box xác nhận |
 | lo6 L-Z bản gốc | P2 xác nhận 3 box; median đáy−đất=0.535 m, sau dz=-0.43 còn 0.105 m theo fix_log | Do P2 xác nhận; P3 chỉ chạy lại script, không nhận là kiểm mắt riêng |
 | lo3 E6 nghi vấn | P2 nêu 2 frame/box và camera trong audit_log | Hai ca lẻ, không làm bằng chứng lỗi cả lô. Nguyên nhân model là giả thuyết, chưa chứng minh |
 | Các box E3 tham chiếu | Số cạnh ngoài Bảng 4.3 ở vài box của lo1/lo2/lo3 | Có thể là sai số model hoặc giới hạn khoảng tham chiếu; chưa đo vật thật nên không scale cả lô từ các ca này |
@@ -80,15 +80,17 @@ Kiểm số trên p2 lo1 cho thấy số điểm tăng nhưng độ lệch tâm 
 
 ## 6. Ngân sách, bàn giao và phần chưa kiểm
 
-- Tổng 25/40: P2=14, P3=11. Lo1=9, lo2=5, lo3=5, lo6=6; lo4/lo5 chưa có lượt trong log gộp. Nếu còn log trên máy khác, gộp trước khi dùng 15 lượt còn lại.
-- Có thể P2 đã xem lo4 nhưng chưa ghi trong audit_log (fix_log nêu mở xác nhận mà không có dòng tương ứng). P2 cần bổ sung các lượt thực sự đã mở, không suy ra số lượt hoặc reviewer; 25 chưa phải bảo đảm tổng thực tế toàn nhóm.
-- Chưa có audit_plan đã khóa trong repo. P1 cần so ngân sách từng lô và ghi thay đổi kế hoạch nếu cần.
-- fix_log lo1 đã thêm 2 box P3 xác minh mới và chỉ số trước/sau. Giữ nguyên các phép sửa P2. Giữ nguyên reason/before/after của P2; tham chiếu s01f59:p58 trong reason cần P2 đối chiếu vì p58 không có trong frame nguồn, trong khi audit P2 ghi p21. Chỉ bổ sung bằng chứng P3 vào rechecked; số chạy lại trước/sau ghi trong báo cáo này.
+- Tổng đã ghi 28/40: P2=17, P3=11. Lo1=9, lo2=5, lo3=5, lo4=3, lo5=0, lo6=6. T6 không tính vào ngân sách. Nếu có log ở máy khác phải gộp trước khi dùng 12 lượt còn lại.
+- Dũng đã bổ sung 3 lượt lo4 và làm rõ s01f59:p21 (CVAT #58): số 58 là ID hiển thị, không phải p58 của frame. Hai điểm bàn giao P2 từng thiếu đã được xử lý; không còn yêu cầu Dũng bổ sung lại hai mục này.
+- Đã có audit_plan của P1. Phân bổ thực tế lo1=9 vượt 7 theo kế hoạch; kế hoạch cũng nêu 6 lượt T1 thuộc 6 lô nhưng chưa có dòng T1 tương ứng trong audit_log. P1 cần xác minh liệu đó là lượt khác hay trùng lượt đã ghi, bổ sung frame/box/reviewer thật và ghi thay đổi kế hoạch; P3 không bịa nhật ký từ số tổng. Nếu cả 6 là lượt riêng chưa ghi thì tổng báo là 34/40, không phải 28, và còn 6 thay vì 12. Chưa cộng vào CSV khi thiếu định danh.
+- fix_log lo1 giữ nguyên các tham số/before/after của P2, thêm 2 box P3 kiểm bản cuối vào rechecked. Chỉ số 0.213→0.042 m trong báo cáo này được tính lại theo rule, khác đại lượng dịch tối ưu ghi trước đó của P2.
 - Hai E6 lo3 do P2 ghi cần P1 duyệt mức chinh; chưa kiểm E4/E5/E8 toàn frame, chưa xác nhận đầu–đuôi 2 Cyclist bằng camera. Không gọi L-NONE là chứng minh mọi box sạch.
-- Chưa làm QC T6 (60 box, ≥8 mỗi lô). P4 dùng seed `024`, rút từ đúng tệp cuối. Không dùng 25 lượt điều tra thay QC.
+- P4 đã đưa lên qc.csv 60 box, seed `024`, mỗi lô 9–13 box. Lệnh summary kiểm được định danh/hash/phạm vi; các mã E4/E6 suy từ xóa/thêm trên task QC vẫn cần xác nhận ngữ nghĩa. Không dùng việc đủ cấu trúc để tuyên bố mọi mã lỗi đã được chứng minh trực quan.
 - Ba ticket: TK-1 E6 lo3 (nguồn P2, chưa tái kiểm); TK-2 L-XY lo1 đã sửa và kiểm lại P3; TK-3 E3 tham chiếu lo2. Không tuyên bố Coach đã tiếp nhận.
 
 ## 7. Truy xuất và kiểm lại phân tích AI
+
+**Lưu ý định dạng cho P5:** TEAM và năm báo cáo cá nhân dùng MSSV thật dạng `2A202603...`. Bộ kiểm `labkit/git_gate.py` hiện dùng regex chỉ nhận chữ số cho bảng MSSV, tên báo cáo và danh sách tệp được thêm sau khóa; vì vậy hàm team_members từ chối cả năm mã hợp lệ của nhóm. P3 giữ đúng MSSV người dùng xác nhận và không sửa bộ kiểm tra để làm mất lỗi. Cần P5 báo Coach thống nhất bản kiểm hỗ trợ MSSV chữ-số trước khi chạy mốc lock/submit. Đã kiểm riêng có đúng năm MSSV không trùng và mỗi MSSV có một báo cáo; đây không phải khẳng định checkpoint lock/submit đã đạt.
 
 Kiểm API xác nhận task39 giữ nhãn gốc lo1; tạo task45 riêng và nạp 220 cuboid từ lo1_fixed.json. Task40 giữ nguyên nhãn lo2. Đã đối chiếu số frame/shape, pp_id hoặc hình học; không ghi đè task gốc. Sidebar ID khác p<n>, phải tra đúng nguồn.
 
@@ -96,3 +98,44 @@ Kiểm API xác nhận task39 giữ nhãn gốc lo1; tạo task45 riêng và n�
 - SHA256 data/lo2/prelabel.json: `43b25e4b9e50e8e388ac5ba7838e89a84c971988518a9e3dbfd66fec3634f9f2`
 
 Chạy lại `src/batch_checks.py data --fixed ket-qua` ra local/p3_current_final_report.json khớp báo cáo P2 về cờ cả lô. Số chi tiết trước/sau từng rule lưu local/p3_lo1_before_after.json và local/p3_lo2_before_after.json; không đưa dữ liệu ảnh/LiDAR lên fork. Các công cụ hỗ trợ AI đã được kiểm bằng đối chiếu nhãn số, API và view CVAT; người học cần đọc lại giới hạn trong báo cáo.
+
+## 8. Đối chiếu QC và quyết định P4 mới nhất
+
+P4 Hiếu đề xuất Release lo2/lo3/lo4, Hold lo1/lo5/lo6 trong decision.md và diagnosis.json. P3 giữ nguyên các phán quyết đó; việc sửa tốt lỗi gốc không đủ để bỏ qua nghi vấn model còn lại. Sau đây là số từ qc.csv, không phải lượt xem độc lập mới của P3.
+
+| Lô | Mẫu | OK | E1 | E3 | E4 | E6 | E7 | Phán quyết P4 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| lo1 | 9 | 2 | 0 | 0 | 1 | 6 | 0 | Hold |
+| lo2 | 10 | 5 | 0 | 1 | 0 | 3 | 1 | Release |
+| lo3 | 9 | 4 | 0 | 0 | 1 | 3 | 1 | Release |
+| lo4 | 9 | 5 | 2 | 0 | 0 | 1 | 1 | Release |
+| lo5 | 10 | 0 | 1 | 0 | 0 | 9 | 0 | Hold |
+| lo6 | 13 | 2 | 1 | 0 | 0 | 10 | 0 | Hold |
+
+P4 xác nhận 9 E6 ở lo5; các E6/E4 khác còn có trường hợp suy ra từ xóa ID hoặc thêm Cyclist gần Car bị xóa. Không tự coi một ID bị xóa là box ma hoặc hai nhãn gần nhau là thay class. Không gộp tỷ lệ này với cờ script trên toàn lô. Những sửa đổi ở job QC riêng chưa được áp vào JSON đầy đủ; chưa đổi final_file hoặc tạo bản sửa mới.
+
+Đặc biệt lo1 s01f29:p1 từng được P3 kiểm phép dịch XY nhưng code để trống vì chưa xác minh class/box ma; P4 hiện ghi E6 từ thao tác xóa. Điều này bổ sung một nghi vấn khác, không chứng minh phép dịch XY sai. Giữ Hold hiện tại của P4 trong khi xác minh.
+
+### Bảng lỗi được ghi trong QC theo class × khoảng cách × lô
+
+Mỗi ô là k/n, k box có code khác OK trong qc.csv, n số box mẫu tương ứng trên đúng tệp cuối (r=sqrt(x²+y²), m). Đây là mã P4 đang ghi, có các ca suy đoán đã nêu; không phải tỷ lệ lỗi xác nhận toàn lô. Ô không có mẫu ghi “chưa lấy mẫu”. Class trong bảng là class ban đầu ở tệp cuối, trước sửa trên job QC.
+
+| Lô | Class gốc | <15 m | 15–30 m | 30–50 m |
+|---|---|---|---|---|
+| lo1 | Car | 1/1 | 0/2 | 3/3 |
+| lo1 | Cyclist | chưa lấy mẫu | 1/1 | 1/1 |
+| lo1 | Pedestrian | 1/1 | chưa lấy mẫu | chưa lấy mẫu |
+| lo2 | Car | 1/3 | chưa lấy mẫu | 1/2 |
+| lo2 | Cyclist | 1/1 | 1/3 | chưa lấy mẫu |
+| lo2 | Pedestrian | chưa lấy mẫu | chưa lấy mẫu | 1/1 |
+| lo3 | Car | 0/1 | chưa lấy mẫu | 5/7 |
+| lo3 | Cyclist | 0/1 | chưa lấy mẫu | chưa lấy mẫu |
+| lo4 | Car | chưa lấy mẫu | 0/3 | 2/3 |
+| lo4 | Cyclist | chưa lấy mẫu | chưa lấy mẫu | 1/2 |
+| lo4 | Pedestrian | chưa lấy mẫu | chưa lấy mẫu | 1/1 |
+| lo5 | Car | 1/1 | 2/2 | 3/3 |
+| lo5 | Cyclist | chưa lấy mẫu | chưa lấy mẫu | 3/3 |
+| lo5 | Pedestrian | chưa lấy mẫu | 1/1 | chưa lấy mẫu |
+| lo6 | Car | 1/2 | 2/2 | 2/2 |
+| lo6 | Cyclist | 1/1 | 2/3 | 2/2 |
+| lo6 | Pedestrian | chưa lấy mẫu | 1/1 | chưa lấy mẫu |

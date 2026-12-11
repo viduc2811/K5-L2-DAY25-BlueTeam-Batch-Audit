@@ -12,3 +12,7 @@
 - **Đề nghị:** người giữ task đối chiếu đúng vật thể và camera; xác nhận rồi xóa riêng box ma, kiểm lại toàn frame để tránh xóa xe bị che.
 - **Đã làm:** P2 mở và ghi nhật ký; chưa có lo3_fixed.json, chưa xóa box, chưa có trước/sau. P3 đã kiểm 3 box khác của lo3, không thay thế xác minh hai ca này.
 - **Nguyên nhân gốc:** nghi model nhầm hàng rào/cụm vật; chưa truy vết, chưa khẳng định.
+
+## Cập nhật QC từ P4 (d1a040b)
+
+P4 hiện ghi QC lo3: 3 E6 và 1 E4 trong 9 box; quan hệ Car bị xóa/Cyclist mới còn suy đoán. Hai box P2 nêu trong ticket không tự đồng nhất với s05f24:p18 P4 nhắc đến. Không cộng trùng hoặc khẳng định thay class từ khoảng cách.

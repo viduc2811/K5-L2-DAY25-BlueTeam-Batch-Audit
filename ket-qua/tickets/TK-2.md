@@ -12,3 +12,7 @@
 - **Đề nghị:** truy vết bước chuyển hệ tọa độ/vị trí trong pipeline, đối chiếu cấu hình và dữ liệu đầu vào; giữ sửa để đưa QC, không tăng sửa yaw từ tín hiệu hàng xóm đơn thuần.
 - **Đã làm:** tạo lo1_fixed.json; giữ task39 gốc và tạo task45 bản cuối; P3 mở hai box mới sau sửa, chưa thấy lệch XY cùng kiểu rõ trong view hiện tại. Chưa nghiệm thu mọi lỗi E hoặc QC 60 box.
 - **Nguyên nhân gốc:** nghi quy trình chuyển tọa độ hoặc model; chưa đủ chứng cứ phân biệt.
+
+## Cập nhật QC từ P4 (d1a040b)
+
+P4 hiện đề xuất Hold lo1 do 6 E6 và 1 E4 trên 9 box mẫu, trong đó mã lỗi còn suy từ thao tác xóa/thêm. Giữ phép sửa XY và Hold chất lượng toàn lô có thể đồng thời đúng. P4 ghi s01f29:p1 E6 suy từ xóa; kiểm XY P3 không xác nhận box này chắc chắn có vật thật.

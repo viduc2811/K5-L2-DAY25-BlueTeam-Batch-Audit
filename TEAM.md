@@ -13,6 +13,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | --- | --- | --- | --- |
 | 2A202603051 | Vi Thanh Đức | P1 | Kế hoạch kiểm định, mã lỗi, tiêu chí kết luận. Giữ task `lo1` và `lo2`. |
 | 2A202603061 | Phạm Tiến Dũng | P2 | Viết `batch_checks.py` (quy tắc đo cả lô) và `fix_lot.py`, sửa lo1, lo4, lo6, mở box xác nhận và xác minh, ghi nhật ký của P2. |
+| 2A202603217 | Dương Quang Chung | P3 | Tổng hợp audit/fix log và ngân sách, báo cáo lỗi model và 3 ticket; đọc lo4, kiểm lo3, xác minh lo1/lo2 theo vòng; báo cáo cá nhân và exit ticket. |
 | 2A202603091 | Nguyễn Minh Hiếu | P4 | Rút và chia mẫu QC, đối chiếu 60 box trên CVAT, tổng hợp quyết định cho 6 lô. |
 | 2A202603123 | Nguyễn Hoàn Thiện | P5 | Nhắc giờ các mốc nộp, điều phối đổi vòng T4, kiểm tra tên tệp, tổng hợp hồ sơ nộp và hỗ trợ QC/slide. |
 
@@ -45,8 +46,8 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | Vai trò | Thành viên |
 | --- | --- |
 | Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | P1 |
-| Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
-| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
+| Phụ trách script: `batch_checks.py`, `fix_lot.py` | P2 |
+| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | P3 |
 | Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md`, `diagnosis.json` | P4 |
 | Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | P5 |
 

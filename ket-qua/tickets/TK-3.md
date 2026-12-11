@@ -12,3 +12,7 @@
 - **Đề nghị:** đối chiếu loại xe, LiDAR và ảnh phù hợp. Nếu vật thật hợp lệ ngoài bảng thì đóng cờ tham chiếu; nếu nhãn thiếu/thừa thì sửa từng box rồi rút lại mẫu QC khi bản cuối thay đổi.
 - **Đã làm:** giữ nguyên prelabel; P3 kiểm thêm p23/p22 trên phiên bản cuối không sửa. Không tạo lo2_fixed.json giả, không tự scale cả lô.
 - **Nguyên nhân gốc:** chưa rõ; giới hạn khoảng tham chiếu hoặc sai số model đều còn khả năng.
+
+## Cập nhật QC từ P4 (d1a040b)
+
+QC P4 bổ sung s04f12:p4: Car rộng 1.631 m <1.70 m (qc.csv, job31 ID32384), mức nhe. Đây là box khác với hai ví dụ P3; giữ phân biệt cờ tham chiếu và kích thước vật thật. P4 hiện đề xuất Release lo2, không đồng nghĩa không còn lỗi lẻ.

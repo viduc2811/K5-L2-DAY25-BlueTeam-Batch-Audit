@@ -24,3 +24,7 @@ Khi chốt bản sửa và đến T6, rút mẫu bằng `python scripts/qc_sampl
 - lo1_fixed.json: [task45/job45](http://localhost:8080/tasks/45/jobs/45), 220 cuboid; giữ task39 gốc.
 - lo2 giữ nguyên: task40/job40.
 - P3 đã kiểm 2 box khác mỗi lô trên các bản cuối; tổng log gộp 25/40, còn 15 nếu không có lượt chưa được gộp.
+
+## Cập nhật hồ sơ nhóm d1a040b
+
+Dũng đã bổ sung 3 lượt lo4 và sửa rõ CVAT #58 = s01f59:p21. Tổng đã ghi 28/40 (P2=17, P3=11). Kế hoạch còn nêu 6 lượt T1 chưa có định danh audit; P1 cần đối chiếu trước khi dùng ngân sách còn lại. QC 60 box của P4 là lượt riêng.
