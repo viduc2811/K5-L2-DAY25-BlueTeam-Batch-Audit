@@ -108,23 +108,88 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+CAR_TYPICAL = (4.42, 1.80, 1.55)  # dài x rộng x cao điển hình của Car (README, mục Tra cứu nhanh)
+
+
+def _median_or_none(values, minimum):
+    return statistics.median(values) if len(values) >= minimum else None
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
-            continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+    """L-Z: trung vị (đáy box - mặt đất quanh box). Lô sạch ~0,05-0,11 m; ngưỡng 0,30 m = ngưỡng E2.
+
+    So với mặt đất đo tại chỗ nên không nhầm khác biệt giữa các class như so với REF_BASE."""
+    gaps = []
+    for box in lot:
+        ground = ctx.ground_z(box)
+        if ground is not None:
+            gaps.append(base(box) - ground)
+    evidence = {"n_box_co_mat_dat": len(gaps)}
+    median = _median_or_none(gaps, 30)
+    if median is None:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    evidence["median_day_box_tru_mat_dat_m"] = round(median, 3)
+    evidence["ty_le_box_lech_hon_0.3m"] = round(sum(abs(g) > 0.3 for g in gaps) / len(gaps), 2)
+    flag = abs(median) > 0.30
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """L-SIZE: trung vị dài/rộng/cao của Car so với Car điển hình; cờ khi >= 2 trục lệch hơn 12%.
+
+    Lô sạch: tỉ lệ 0,91-1,0 (trục dài hay thấp hơn ~9%), nên ngưỡng 12% trên 2 trục tránh báo nhầm."""
+    cars = [b for b in lot if b["label"] == "Car"]
+    evidence = {"n_car": len(cars)}
+    if len(cars) < 20:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    ratios = {k: statistics.median(b[k] for b in cars) / ref for k, ref in zip("lwh", CAR_TYPICAL)}
+    evidence.update({f"ty_le_trung_vi_{k}": round(v, 3) for k, v in ratios.items()})
+    inside = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", SIZES["Car"])) for b in cars)
+    evidence["ty_le_car_trong_bang_4_3"] = round(inside / len(cars), 2)
+    flag = sum(abs(v - 1) > 0.12 for v in ratios.values()) >= 2
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """L-XY: trung vị độ lệch (tâm điểm LiDAR trong box - tâm box), chỉ box có >= 30 điểm.
+
+    Lô sạch ~0,0-0,09 m; cờ khi độ lớn vector trung vị > 0,15 m (E7 là 0,3 m, nhưng trung vị
+    của cả lô nhỏ hơn lệch từng box vì điểm LiDAR chỉ phủ mặt hướng về cảm biến)."""
+    offsets = []
+    for box in lot:
+        inside = ctx.points_in(box)
+        if len(inside) >= 30:
+            offsets.append((float(inside[:, 0].mean()) - box["x"], float(inside[:, 1].mean()) - box["y"]))
+    evidence = {"n_box_>=30_diem": len(offsets)}
+    if len(offsets) < 30:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    dx = statistics.median(o[0] for o in offsets)
+    dy = statistics.median(o[1] for o in offsets)
+    evidence.update({"median_dx_m": round(dx, 3), "median_dy_m": round(dy, 3),
+                     "do_lon_m": round(math.hypot(dx, dy), 3)})
+    flag = math.hypot(dx, dy) > 0.15
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW (chỉ là dấu hiệu): tỉ lệ box ngược hướng > 135 độ so với box cùng class gần nhất trong 8 m.
+
+    Xe ngược chiều khiến tỉ lệ nền ở lô sạch cũng 0,15-0,32, nên ngưỡng 0,5 cùng n >= 20 chỉ bắt lỗi
+    rất rõ. Không thấy cờ KHÔNG có nghĩa là yaw đúng: phải xem ảnh camera khi mở box."""
+    flips = total = 0
+    for box in lot:
+        near = [o for o in ctx.neighbors(box, 8) if o["label"] == box["label"]]
+        if near:
+            other = min(near, key=lambda o: math.hypot(o["x"] - box["x"], o["y"] - box["y"]))
+            diff = abs((box["yaw"] - other["yaw"] + math.pi) % math.tau - math.pi)
+            total += 1
+            flips += diff > math.radians(135)
+    evidence = {"n_cap_hang_xom": total}
+    if total < 20:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    evidence["ty_le_nguoc_huong"] = round(flips / total, 2)
+    flag = flips / total > 0.5
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):

@@ -1,0 +1,12 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f59,p21,Car,2,P2,Y,E7,chinh,cả lô,Y,CVAT #58; lệch ~0.57 m (x -0.4 y +0.4) box hụt khỏi xe
+lo1,s01f29,p33,Car,2,P2,Y,E7,chinh,cả lô,Y,CVAT #33; lệch như trên
+lo1,s01f59,p39,Cyclist,2,P2,Y,E7,chinh,cả lô,Y,CVAT #76; chỉ lệch vị trí như cả lô; xoay thử không khớp hơn nên không sai yaw
+lo2,s01f44,p23,Cyclist,2,P2,Y,OK,,,,CVAT #47; yaw đúng; cụm điểm sát mép box (nhẹ)
+lo3,s01f33,p24,Car,1,P2,Y,E6,chinh,lẻ,N,CVAT #24; cam08 cam09 thấy dải hoa vỉa hè hàng xe đạp không có ô tô; dải điểm thẳng là hàng rào; mức chinh là đề xuất chờ P1
+lo3,s05f24,p15,Car,1,P2,Y,E6,chinh,lẻ,N,CVAT #164; cam07 cam08 thấy ngã tư cọc chắn đỏ xe đạp xe máy không có ô tô ở ~16.5 m; mức chinh là đề xuất chờ P1
+lo6,s05f41,p7,Car,3,P2,Y,OK,,,,CVAT #172; sau sửa --dz -0.43 đáy box trên mặt đất 0.11 m (gốc 0.54 m)
+lo6,s04f47,p8,Car,3,P2,Y,OK,,,,CVAT #153; sau sửa 0.16 m (gốc 0.59 m)
+lo6,s05f41,p1,Car,3,P2,Y,OK,,,,CVAT #166; sau sửa đáy thấp hơn mặt đất 0.13 m chấp nhận được
+lo1,s01f59,p21,Car,3,P2,Y,OK,,,,sau sửa --dx -0.45 --dy 0.37; box ôm đúng cụm điểm (mở lại box đã xác nhận)
+lo1,s01f29,p33,Car,3,P2,Y,OK,,,,sau sửa; gần như toàn bộ điểm trong box (mở lại box đã xác nhận)

@@ -1,0 +1,56 @@
+[
+  {
+    "lot": "lo1",
+    "flag": true,
+    "type": "L-XY",
+    "evidence": {
+      "n_box_>=30_diem": 144,
+      "median_dx_m": -0.15,
+      "median_dy_m": 0.151,
+      "do_lon_m": 0.213
+    },
+    "rule": "batch_rule_xy"
+  },
+  {
+    "lot": "lo2",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo3",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo4",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "n_car": 135,
+      "ty_le_trung_vi_l": 0.801,
+      "ty_le_trung_vi_w": 0.826,
+      "ty_le_trung_vi_h": 0.822,
+      "ty_le_car_trong_bang_4_3": 0.0
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo5",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo6",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "n_box_co_mat_dat": 178,
+      "median_day_box_tru_mat_dat_m": 0.535,
+      "ty_le_box_lech_hon_0.3m": 0.76
+    },
+    "rule": "batch_rule_base"
+  }
+]

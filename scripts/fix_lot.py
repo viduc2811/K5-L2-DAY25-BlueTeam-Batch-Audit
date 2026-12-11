@@ -66,6 +66,7 @@ def main():
     parser.add_argument("lot", type=Path, help="prelabel.json hoặc lo<n>_fixed.json")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--force", action="store_true", help="cho phép ghi đè --out")
+    parser.add_argument("--dry-run", action="store_true", help="chỉ in số box sẽ sửa/xóa và vài ví dụ, không ghi tệp")
     parser.add_argument("--class", dest="cls", help="chỉ sửa lớp này")
     parser.add_argument("--only", nargs="+", metavar="FRAME:pN", help="chỉ sửa các box này")
     parser.add_argument("--drop", nargs="+", metavar="FRAME:pN", help="xóa các box này")
@@ -76,7 +77,7 @@ def main():
     parser.add_argument("--keep-base", action="store_true", help="giữ đáy hộp khi đổi chiều cao")
     args = parser.parse_args()
     try:
-        if args.out.exists() and not args.force:
+        if args.out.exists() and not args.force and not args.dry_run:
             raise ValueError(f"{args.out} đã có; thêm --force nếu muốn ghi đè")
         if min(args.scale_l, args.scale_w, args.scale_h) <= 0:
             raise ValueError("hệ số --scale-* phải > 0")
@@ -84,6 +85,16 @@ def main():
         fixed, changed, dropped = fix(doc, args)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"{exc}\n")
+    if args.dry_run:
+        shown = 0
+        for frame, items in doc["frames"].items():
+            for n, (old, new) in enumerate(zip(items, fixed["frames"][frame]), 1):
+                if shown < 5 and old != new and len(items) == len(fixed["frames"][frame]):
+                    diff = {k: (old[k], new[k]) for k in ("x", "y", "z", "length", "width", "height", "yaw") if old[k] != new[k]}
+                    print(f"{frame}:p{n} {old['label']}: {diff}")
+                    shown += 1
+        print(f"[chạy thử] sẽ sửa {changed} box, xóa {dropped} box; chưa ghi {args.out}", file=sys.stderr)
+        return
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(fixed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"sửa {changed} box, xóa {dropped} box -> {args.out}", file=sys.stderr)
