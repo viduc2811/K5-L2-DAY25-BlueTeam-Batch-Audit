@@ -12,6 +12,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
 | 2A202603051 | Vi Thanh Đức | P1 | Kế hoạch kiểm định, mã lỗi, tiêu chí kết luận. Giữ task `lo1` và `lo2`. |
+| 2A202603061 | Phạm Tiến Dũng | P2 | Viết `batch_checks.py` (quy tắc đo cả lô) và `fix_lot.py`, sửa lo1, lo4, lo6, mở box xác nhận và xác minh, ghi nhật ký của P2. |
 | 2A202603091 | Nguyễn Minh Hiếu | P4 | Rút và chia mẫu QC, đối chiếu 60 box trên CVAT, tổng hợp quyết định cho 6 lô. |
 | 2A202603123 | Nguyễn Hoàn Thiện | P5 | Nhắc giờ các mốc nộp, điều phối đổi vòng T4, kiểm tra tên tệp, tổng hợp hồ sơ nộp và hỗ trợ QC/slide. |
 
